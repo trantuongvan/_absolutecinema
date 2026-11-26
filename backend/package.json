@@ -1,0 +1,12 @@
+{
+  "name": "absolutecinema-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend API scaffold for absolutecinema (Phase 2)",
+  "scripts": {
+    "dev": "echo \"Backend Phase 2 scaffold ready. Install express/tsx and wire routes in src/routes/index.ts\"",
+    "build": "echo \"Backend build placeholder\"",
+    "typecheck": "echo \"Backend typecheck placeholder\""
+  }
+}

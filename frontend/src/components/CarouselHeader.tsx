@@ -59,7 +59,7 @@ export function CarouselHeader({
                 onClick={() => onSelectDot?.(idx)}
                 className={`h-[4px] rounded-[100px] transition-all ${
                   isActive
-                    ? 'w-[23px] bg-[#e50000]'
+                    ? 'w-[23px] bg-[#ffc300]'
                     : 'flex-1 bg-[#333333] hover:bg-[#555555]'
                 }`}
               />
@@ -114,7 +114,7 @@ export function MobileCarouselBar({
           <span
             key={idx}
             className={`h-[5px] rounded-[100px] transition-all ${
-              idx === activeIndicator ? 'w-[24px] bg-[#e50000]' : 'flex-1 bg-[#333333]'
+              idx === activeIndicator ? 'w-[24px] bg-[#ffc300]' : 'flex-1 bg-[#333333]'
             }`}
           />
         ))}

@@ -129,7 +129,7 @@ export function SupportPage() {
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder={t.support.firstNamePlaceholder}
-                  className="rounded-[8px] border border-[#262626] bg-[#141414] p-[16px] xl:p-[20px] text-[14px] xl:text-[18px] text-white placeholder:text-[#999999] focus:border-[#e50000] focus:outline-none"
+                  className="rounded-[8px] border border-[#262626] bg-[#141414] p-[16px] xl:p-[20px] text-[14px] xl:text-[18px] text-white placeholder:text-[#999999] focus:border-[#ffc300] focus:outline-none"
                 />
               </label>
 
@@ -143,7 +143,7 @@ export function SupportPage() {
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder={t.support.lastNamePlaceholder}
-                  className="rounded-[8px] border border-[#262626] bg-[#141414] p-[16px] xl:p-[20px] text-[14px] xl:text-[18px] text-white placeholder:text-[#999999] focus:border-[#e50000] focus:outline-none"
+                  className="rounded-[8px] border border-[#262626] bg-[#141414] p-[16px] xl:p-[20px] text-[14px] xl:text-[18px] text-white placeholder:text-[#999999] focus:border-[#ffc300] focus:outline-none"
                 />
               </label>
             </div>
@@ -159,7 +159,7 @@ export function SupportPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t.support.emailPlaceholder}
-                  className="rounded-[8px] border border-[#262626] bg-[#141414] p-[16px] xl:p-[20px] text-[14px] xl:text-[18px] text-white placeholder:text-[#999999] focus:border-[#e50000] focus:outline-none"
+                  className="rounded-[8px] border border-[#262626] bg-[#141414] p-[16px] xl:p-[20px] text-[14px] xl:text-[18px] text-white placeholder:text-[#999999] focus:border-[#ffc300] focus:outline-none"
                 />
               </label>
 
@@ -228,7 +228,7 @@ export function SupportPage() {
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
                     placeholder={t.support.phonePlaceholder}
-                    className="flex-1 min-w-0 rounded-[8px] border border-[#262626] bg-[#141414] p-[16px] xl:p-[20px] text-[14px] xl:text-[18px] text-white placeholder:text-[#999999] focus:border-[#e50000] focus:outline-none"
+                    className="flex-1 min-w-0 rounded-[8px] border border-[#262626] bg-[#141414] p-[16px] xl:p-[20px] text-[14px] xl:text-[18px] text-white placeholder:text-[#999999] focus:border-[#ffc300] focus:outline-none"
                   />
                 </div>
               </div>
@@ -243,7 +243,7 @@ export function SupportPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={t.support.messagePlaceholder}
-                className="h-[140px] xl:h-[163px] resize-none rounded-[8px] border border-[#262626] bg-[#141414] p-[16px] xl:p-[20px] text-[14px] xl:text-[18px] text-white placeholder:text-[#999999] focus:border-[#e50000] focus:outline-none"
+                className="h-[140px] xl:h-[163px] resize-none rounded-[8px] border border-[#262626] bg-[#141414] p-[16px] xl:p-[20px] text-[14px] xl:text-[18px] text-white placeholder:text-[#999999] focus:border-[#ffc300] focus:outline-none"
               />
             </label>
 
@@ -252,7 +252,7 @@ export function SupportPage() {
                 className={`rounded-[8px] border px-4 py-3 text-[15px] ${
                   statusMessage.type === 'success'
                     ? 'border-emerald-500/40 bg-emerald-950/30 text-emerald-200'
-                    : 'border-[#e50000]/50 bg-[#e50000]/10 text-red-200'
+                    : 'border-red-500/50 bg-red-500/10 text-red-200'
                 }`}
               >
                 {statusMessage.text}
@@ -265,7 +265,7 @@ export function SupportPage() {
                   type="checkbox"
                   checked={acceptedPolicy}
                   onChange={(e) => setAcceptedPolicy(e.target.checked)}
-                  className="size-[24px] xl:size-[28px] rounded-[4px] border border-[#262626] bg-[#0f0f0f] accent-[#e50000]"
+                  className="size-[24px] xl:size-[28px] rounded-[4px] border border-[#262626] bg-[#0f0f0f] accent-[#ffc300]"
                 />
                 <span className="text-[14px] xl:text-[18px] font-normal leading-[1.5] text-[#999999]">
                   {t.support.agreeTerms}
@@ -275,7 +275,7 @@ export function SupportPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-[8px] bg-[#e50000] px-[24px] py-[14px] xl:py-[18px] text-[14px] xl:text-[18px] font-semibold leading-[1.5] text-white whitespace-nowrap transition-colors hover:bg-[#cc0000] shrink-0"
+                className="rounded-[8px] bg-[#ffc300] px-[24px] py-[14px] xl:py-[18px] text-[14px] xl:text-[18px] font-bold leading-[1.5] text-[#0f0f0f] whitespace-nowrap transition-colors hover:bg-[#e6b000] shrink-0"
               >
                 {submitting ? t.support.sending : t.support.sendMessage}
               </button>

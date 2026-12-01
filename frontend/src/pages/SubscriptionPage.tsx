@@ -50,7 +50,7 @@ export function SubscriptionPage() {
                 <span className="text-[18px] xl:text-[20px] font-semibold text-white">
                   {t.subscriptionsPage.standardHeader}
                 </span>
-                <span className="inline-flex items-center rounded-[2px] bg-[#e50000] px-[10px] py-[4px] text-[14px] font-medium text-white">
+                <span className="inline-flex items-center rounded-[4px] bg-[#ffc300] px-[10px] py-[4px] text-[13px] font-semibold text-[#0f0f0f]">
                   {t.subscriptionsPage.popularBadge}
                 </span>
               </div>

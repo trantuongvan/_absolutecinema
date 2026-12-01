@@ -37,6 +37,9 @@ export interface TranslationSchema {
   home: {
     categoriesTitle: string;
     categoriesSubtitle: string;
+    trendingTitle: string;
+    mustWatchTitle: string;
+    exploreAll: string;
   };
   carousel: {
     previous: string;
@@ -119,6 +122,7 @@ export interface TranslationSchema {
     cookiePolicy: string;
   };
   mediaHero: {
+    featuredBadge: string;
     playNow: string;
     addWatchlist: string;
     likeTitle: string;
@@ -133,13 +137,32 @@ export interface TranslationSchema {
     top10In: string;
     releasedAt: string;
     seasonSuffix: string;
+    play: string;
+    addToList: string;
+    inMyList: string;
+    like: string;
+    moreInfo: string;
+    newBadge: string;
+    top10Badge: string;
+    hdBadge: string;
+    movieType: string;
+    showType: string;
   };
   moviesShowsPage: {
     loading: string;
     moviesBadge: string;
     showsBadge: string;
+    allTab: string;
     moviesTab: string;
     showsTab: string;
+    allGenres: string;
+    clearFilter: string;
+    filteredResultsTitle: string;
+    noFilteredResults: string;
+    top10Movies: string;
+    top10Shows: string;
+    moviesSectionTitle: string;
+    showsSectionTitle: string;
     ourGenres: string;
     top10Genres: string;
     trendingMovies: string;
@@ -275,6 +298,9 @@ export const translations: Record<Locale, TranslationSchema> = {
       categoriesTitle: 'Khám phá kho thể loại phong phú',
       categoriesSubtitle:
         'Dù bạn đang tìm một bộ phim hài để giải trí, phim tâm lý sâu sắc hay phim tài liệu khám phá điều mới mẻ',
+      trendingTitle: 'Top 10 thịnh hành hôm nay',
+      mustWatchTitle: 'Phim & Chương trình không thể bỏ lỡ',
+      exploreAll: 'Xem tất cả',
     },
     carousel: {
       previous: 'Trước',
@@ -483,6 +509,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       cookiePolicy: 'Chính sách Cookie',
     },
     mediaHero: {
+      featuredBadge: 'BCN Nổi bật',
       playNow: 'Xem ngay',
       addWatchlist: 'Thêm vào danh sách xem',
       likeTitle: 'Yêu thích',
@@ -506,13 +533,32 @@ export const translations: Record<Locale, TranslationSchema> = {
       top10In: 'Top 10',
       releasedAt: 'Phát hành',
       seasonSuffix: 'Mùa',
+      play: 'Phát ngay',
+      addToList: 'Thêm vào danh sách',
+      inMyList: 'Đã lưu',
+      like: 'Thích',
+      moreInfo: 'Chi tiết',
+      newBadge: 'MỚI',
+      top10Badge: 'TOP 10',
+      hdBadge: '4K HDR',
+      movieType: 'Phim lẻ',
+      showType: 'Phim bộ',
     },
     moviesShowsPage: {
       loading: 'Đang tải danh mục phim...',
       moviesBadge: 'Phim lẻ',
       showsBadge: 'Phim bộ',
+      allTab: 'Tất cả',
       moviesTab: 'Phim lẻ',
       showsTab: 'Phim bộ',
+      allGenres: 'Tất cả thể loại',
+      clearFilter: 'Xóa bộ lọc',
+      filteredResultsTitle: 'Kết quả cho thể loại',
+      noFilteredResults: 'Không tìm thấy phim phù hợp cho thể loại này.',
+      top10Movies: 'Top 10 Phim lẻ hôm nay',
+      top10Shows: 'Top 10 Phim bộ hôm nay',
+      moviesSectionTitle: 'Phim lẻ',
+      showsSectionTitle: 'Phim bộ',
       ourGenres: 'Thể loại của chúng tôi',
       top10Genres: 'Top 10 phổ biến theo thể loại',
       trendingMovies: 'Đang thịnh hành',
@@ -797,6 +843,9 @@ export const translations: Record<Locale, TranslationSchema> = {
       categoriesTitle: 'Explore our wide variety of categories',
       categoriesSubtitle:
         "Whether you're looking for a comedy to make you laugh, a drama to make you think, or a documentary to learn something new",
+      trendingTitle: 'Top 10 Trending Today',
+      mustWatchTitle: 'Must-Watch Movies & Shows',
+      exploreAll: 'Explore all',
     },
     carousel: {
       previous: 'Previous',
@@ -1005,6 +1054,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       cookiePolicy: 'Cookie Policy',
     },
     mediaHero: {
+      featuredBadge: 'BCN Featured',
       playNow: 'Play Now',
       addWatchlist: 'Add to watchlist',
       likeTitle: 'Like title',
@@ -1028,13 +1078,32 @@ export const translations: Record<Locale, TranslationSchema> = {
       top10In: 'Top 10 In',
       releasedAt: 'Released at',
       seasonSuffix: 'Season',
+      play: 'Play',
+      addToList: 'Add to My List',
+      inMyList: 'In My List',
+      like: 'Like',
+      moreInfo: 'More info',
+      newBadge: 'NEW',
+      top10Badge: 'TOP 10',
+      hdBadge: '4K HDR',
+      movieType: 'Movie',
+      showType: 'TV Show',
     },
     moviesShowsPage: {
       loading: 'Loading catalog...',
       moviesBadge: 'Movies',
       showsBadge: 'Shows',
+      allTab: 'All',
       moviesTab: 'Movies',
       showsTab: 'Shows',
+      allGenres: 'All Genres',
+      clearFilter: 'Clear filter',
+      filteredResultsTitle: 'Titles in',
+      noFilteredResults: 'No titles found for this genre.',
+      top10Movies: 'Top 10 Movies Today',
+      top10Shows: 'Top 10 Shows Today',
+      moviesSectionTitle: 'Movies',
+      showsSectionTitle: 'TV Shows',
       ourGenres: 'Our Genres',
       top10Genres: 'Popular Top 10 In Genres',
       trendingMovies: 'Trending Now',

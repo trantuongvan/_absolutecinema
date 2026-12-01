@@ -49,7 +49,7 @@ export function Navbar() {
               compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1 text-[12px] xl:text-[13px]'
             } ${
               active
-                ? 'bg-[#e50000] text-white'
+                ? 'bg-[#ffc300] text-[#0f0f0f]'
                 : 'text-[#999999] hover:text-white'
             }`}
           >
@@ -83,7 +83,7 @@ export function Navbar() {
                   to={item.to}
                   className={`rounded-[8px] px-4 py-2.5 xl:px-[24px] xl:py-[14px] text-[14px] xl:text-[18px] leading-[1.5] whitespace-nowrap transition-colors ${
                     active
-                      ? 'bg-[#1a1a1a] border border-[#1a1a1a] font-medium text-white'
+                      ? 'bg-[#1a1a1a] border border-[#ffc300]/35 font-semibold text-[#ffc300]'
                       : 'text-[#bfbfbf] hover:text-white font-normal'
                   }`}
                 >
@@ -205,7 +205,7 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className={`rounded-[8px] px-4 py-3 text-[16px] ${
                       active
-                        ? 'bg-[#1a1a1a] font-medium text-white'
+                        ? 'bg-[#1a1a1a] border border-[#ffc300]/30 font-semibold text-[#ffc300]'
                         : 'text-[#bfbfbf] hover:text-white'
                     }`}
                   >

@@ -71,10 +71,10 @@ export function PricingSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setBilling(cycle)}
-                  className={`rounded-[8px] xl:rounded-[10px] px-[20px] py-[12px] xl:px-[24px] xl:py-[14px] text-[14px] xl:text-[18px] font-medium leading-[1.5] transition-colors ${
+                  className={`rounded-[8px] xl:rounded-[10px] px-[20px] py-[12px] xl:px-[24px] xl:py-[14px] text-[14px] xl:text-[18px] leading-[1.5] transition-colors ${
                     active
-                      ? 'bg-[#1f1f1f] text-white'
-                      : 'text-[#999999] hover:text-white'
+                      ? 'bg-[#ffc300] text-[#0f0f0f] font-semibold'
+                      : 'font-medium text-[#999999] hover:text-white'
                   }`}
                 >
                   {cycle === 'monthly' ? t.pricing.monthly : t.pricing.yearly}
@@ -85,7 +85,7 @@ export function PricingSection({
         </div>
 
         {feedback && (
-          <div className="flex items-center justify-between gap-4 rounded-[10px] border border-[#e50000]/40 bg-[#1a1a1a] px-5 py-3.5 text-[15px] text-white">
+          <div className="flex items-center justify-between gap-4 rounded-[10px] border border-[#ffc300]/40 bg-[#1a1a1a] px-5 py-3.5 text-[15px] text-white">
             <span>{feedback}</span>
             <button
               type="button"
@@ -141,7 +141,7 @@ export function PricingSection({
                     type="button"
                     disabled={submittingId !== null}
                     onClick={() => handleSelect(plan, false)}
-                    className="flex-1 rounded-[8px] bg-[#e50000] px-4 py-[14px] xl:px-[24px] xl:py-[18px] text-[14px] xl:text-[18px] font-semibold leading-[1.5] text-white whitespace-nowrap transition-colors hover:bg-[#cc0000]"
+                    className="flex-1 rounded-[8px] bg-[#ffc300] px-4 py-[14px] xl:px-[24px] xl:py-[18px] text-[14px] xl:text-[18px] font-bold leading-[1.5] text-[#0f0f0f] whitespace-nowrap transition-colors hover:bg-[#e6b000]"
                   >
                     {t.pricing.choosePlan}
                   </button>

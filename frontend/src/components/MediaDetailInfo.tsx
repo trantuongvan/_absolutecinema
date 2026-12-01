@@ -206,7 +206,7 @@ export function MediaDetailInfo({ detail, topLeftSlot }: MediaDetailInfoProps) {
                       key={idx}
                       className={`h-[4px] rounded-[100px] transition-all ${
                         idx === reviewCarousel.activeIndicator
-                          ? 'w-[23px] bg-[#e50000]'
+                          ? 'w-[23px] bg-[#ffc300]'
                           : 'flex-1 bg-[#333333]'
                       }`}
                     />
@@ -394,7 +394,7 @@ export function MediaDetailInfo({ detail, topLeftSlot }: MediaDetailInfoProps) {
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
                   placeholder={t.detail.yourNamePlaceholder}
-                  className="rounded-[8px] border border-[#262626] bg-[#141414] px-4 py-3 text-[15px] text-white placeholder:text-[#999999] focus:border-[#e50000] focus:outline-none"
+                  className="rounded-[8px] border border-[#262626] bg-[#141414] px-4 py-3 text-[15px] text-white placeholder:text-[#999999] focus:border-[#ffc300] focus:outline-none"
                 />
               </label>
               <label className="flex flex-col gap-2 text-[14px] font-medium text-white">
@@ -404,7 +404,7 @@ export function MediaDetailInfo({ detail, topLeftSlot }: MediaDetailInfoProps) {
                   value={origin}
                   onChange={(e) => setOrigin(e.target.value)}
                   placeholder={t.detail.locationPlaceholder}
-                  className="rounded-[8px] border border-[#262626] bg-[#141414] px-4 py-3 text-[15px] text-white placeholder:text-[#999999] focus:border-[#e50000] focus:outline-none"
+                  className="rounded-[8px] border border-[#262626] bg-[#141414] px-4 py-3 text-[15px] text-white placeholder:text-[#999999] focus:border-[#ffc300] focus:outline-none"
                 />
               </label>
             </div>
@@ -414,7 +414,7 @@ export function MediaDetailInfo({ detail, topLeftSlot }: MediaDetailInfoProps) {
               <select
                 value={rating}
                 onChange={(e) => setRating(Number(e.target.value))}
-                className="rounded-[8px] border border-[#262626] bg-[#141414] px-4 py-3 text-[15px] text-white focus:border-[#e50000] focus:outline-none"
+                className="rounded-[8px] border border-[#262626] bg-[#141414] px-4 py-3 text-[15px] text-white focus:border-[#ffc300] focus:outline-none"
               >
                 <option value={5}>5.0 {t.detail.starsSuffix}</option>
                 <option value={4.5}>4.5 {t.detail.starsSuffix}</option>
@@ -432,14 +432,14 @@ export function MediaDetailInfo({ detail, topLeftSlot }: MediaDetailInfoProps) {
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder={t.detail.reviewPlaceholder}
-                className="rounded-[8px] border border-[#262626] bg-[#141414] px-4 py-3 text-[15px] text-white placeholder:text-[#999999] focus:border-[#e50000] focus:outline-none"
+                className="rounded-[8px] border border-[#262626] bg-[#141414] px-4 py-3 text-[15px] text-white placeholder:text-[#999999] focus:border-[#ffc300] focus:outline-none"
               />
             </label>
 
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-[8px] bg-[#e50000] px-6 py-3.5 text-[16px] font-semibold text-white transition-colors hover:bg-[#cc0000]"
+              className="rounded-[8px] bg-[#ffc300] px-6 py-3.5 text-[16px] font-bold text-[#0f0f0f] transition-colors hover:bg-[#e6b000]"
             >
               {submitting ? t.detail.submitting : t.detail.submitReview}
             </button>

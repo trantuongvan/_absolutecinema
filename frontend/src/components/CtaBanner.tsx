@@ -43,7 +43,7 @@ export function CtaBanner() {
         {/* Right CTA Button */}
         <Link
           to="/subscriptions"
-          className="relative z-10 inline-flex items-center justify-center rounded-[8px] bg-[#e50000] px-[20px] py-[14px] xl:px-[24px] xl:py-[18px] text-[14px] xl:text-[18px] font-semibold leading-[1.5] text-white whitespace-nowrap transition-colors hover:bg-[#cc0000] shrink-0"
+          className="relative z-10 inline-flex items-center justify-center rounded-[8px] bg-[#ffc300] px-[20px] py-[14px] xl:px-[24px] xl:py-[18px] text-[14px] xl:text-[18px] font-bold leading-[1.5] text-[#0f0f0f] whitespace-nowrap transition-colors hover:bg-[#e6b000] shrink-0"
         >
           {t.ctaBanner.button}
         </Link>

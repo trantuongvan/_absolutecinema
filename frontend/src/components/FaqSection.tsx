@@ -80,7 +80,7 @@ export function FaqSection({ items }: FaqSectionProps) {
 
           <Link
             to="/support"
-            className="inline-flex items-center justify-center self-start md:self-auto rounded-[8px] bg-[#e50000] px-[20px] py-[14px] xl:px-[24px] xl:py-[18px] text-[14px] xl:text-[18px] font-semibold leading-[1.5] text-white whitespace-nowrap transition-colors hover:bg-[#cc0000] shrink-0"
+            className="inline-flex items-center justify-center self-start md:self-auto rounded-[8px] bg-[#ffc300] px-[20px] py-[14px] xl:px-[24px] xl:py-[18px] text-[14px] xl:text-[18px] font-bold leading-[1.5] text-[#0f0f0f] whitespace-nowrap transition-colors hover:bg-[#e6b000] shrink-0"
           >
             {t.faq.askQuestion}
           </Link>

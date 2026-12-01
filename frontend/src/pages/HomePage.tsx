@@ -1,11 +1,14 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CarouselHeader, MobileCarouselBar } from '@/components/CarouselHeader';
+import type { MediaCardItem } from '@shared/types';
 import { CategoryCard } from '@/components/CategoryCard';
 import { DevicesSection } from '@/components/DevicesSection';
 import { FaqSection } from '@/components/FaqSection';
+import { MediaCard } from '@/components/MediaCard';
+import { NetflixRow } from '@/components/NetflixRow';
 import { PricingSection } from '@/components/PricingSection';
+import { VideoPlayerModal } from '@/components/VideoPlayerModal';
 import { useAsyncData } from '@/hooks/useAsyncData';
-import { useCarousel } from '@/hooks/useCarousel';
 import { useI18n } from '@/i18n/LanguageContext';
 import { catalogApi } from '@/services/api/catalog.api';
 import { subscriptionApi } from '@/services/api/subscription.api';
@@ -15,11 +18,43 @@ import { HOME_OVERLAY_TEXTURE } from '@/services/mock/home.mock';
 export function HomePage() {
   const { t } = useI18n();
   const homeData = useAsyncData(() => catalogApi.getHome(), []);
+  const catalogData = useAsyncData(() => catalogApi.getMoviesAndShows(), []);
   const devicesData = useAsyncData(() => supportApi.getDevices(), []);
   const faqData = useAsyncData(() => supportApi.getFaqs(), []);
   const plansData = useAsyncData(() => subscriptionApi.getPlans(), []);
 
-  const categoriesCarousel = useCarousel(homeData.data?.categories ?? [], 5, 4);
+  const [playerTarget, setPlayerTarget] = useState<{
+    title: string;
+    videoUrl?: string;
+  } | null>(null);
+
+  const mustWatchCombined = useMemo(() => {
+    const movies = catalogData.data?.movies.mustWatch ?? [];
+    const shows = catalogData.data?.shows.mustWatch ?? [];
+    const interleaved: MediaCardItem[] = [];
+    const seen = new Set<string>();
+    const maxLen = Math.max(movies.length, shows.length);
+
+    for (let i = 0; i < maxLen; i += 1) {
+      for (const candidate of [movies[i], shows[i]]) {
+        if (!candidate) continue;
+        const key = `${candidate.mediaType}-${candidate.id}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        interleaved.push(candidate);
+      }
+    }
+    return interleaved;
+  }, [catalogData.data]);
+
+  const handlePlayCard = async (item: MediaCardItem) => {
+    try {
+      const detail = await catalogApi.getMediaDetail(item.mediaType, item.id);
+      setPlayerTarget({ title: detail.title, videoUrl: detail.trailerUrl });
+    } catch {
+      setPlayerTarget({ title: item.title });
+    }
+  };
 
   return (
     <div>
@@ -106,49 +141,69 @@ export function HomePage() {
 
           <Link
             to="/movies-and-shows"
-            className="inline-flex items-center gap-[4px] rounded-[8px] bg-[#e50000] px-[24px] py-[14px] xl:py-[18px] text-[14px] xl:text-[18px] font-semibold leading-[1.5] text-white whitespace-nowrap transition-colors hover:bg-[#cc0000]"
+            className="inline-flex items-center gap-[8px] rounded-[8px] bg-[#ffc300] px-[24px] py-[14px] xl:py-[18px] text-[14px] xl:text-[18px] font-bold leading-[1.5] text-[#0f0f0f] whitespace-nowrap transition-colors hover:bg-[#e6b000]"
           >
-            <img
-              src="/assets/figma/icons/a7f72.svg"
-              alt=""
-              className="size-6 xl:size-[28px]"
-            />
+            <svg
+              className="size-5 xl:size-6 shrink-0"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M6.5 5.4a1 1 0 0 1 1.52-.85l11 6.6a1 1 0 0 1 0 1.7l-11 6.6A1 1 0 0 1 6.5 18.6V5.4z" />
+            </svg>
             {t.hero.cta}
           </Link>
         </div>
       </section>
 
-      {/* Categories Section */}
-      <section
-        id="categories"
-        className="app-container mt-[80px] md:mt-[140px] xl:mt-[200px]"
-      >
-        <div className="flex flex-col gap-[40px] md:gap-[60px] xl:gap-[80px]">
-          <CarouselHeader
-            title={t.home.categoriesTitle}
-            subtitle={t.home.categoriesSubtitle}
-            activeIndicator={categoriesCarousel.activeIndicator}
-            totalDots={4}
-            onPrev={categoriesCarousel.prev}
-            onNext={categoriesCarousel.next}
-            onSelectDot={(dot) =>
-              categoriesCarousel.goTo(dot % categoriesCarousel.totalPages)
-            }
-          />
+      {/* Netflix-Inspired Movie & Category Rails */}
+      <div className="app-container mt-[64px] md:mt-[96px] xl:mt-[120px] flex flex-col gap-10 md:gap-12 xl:gap-14">
+        {catalogData.data && (
+          <>
+            <NetflixRow
+              title={t.home.trendingTitle}
+              accentBadge={t.mediaCard.top10Badge}
+              exploreTo="/movies-and-shows#movies-trending"
+              exploreLabel={t.home.exploreAll}
+            >
+              {catalogData.data.movies.trending.map((item, idx) => (
+                <MediaCard
+                  key={item.id}
+                  item={item}
+                  rank={idx + 1}
+                  onPlay={handlePlayCard}
+                />
+              ))}
+            </NetflixRow>
 
-          <div className="grid grid-cols-2 gap-[16px] md:grid-cols-3 lg:grid-cols-5 xl:gap-[30px]">
-            {categoriesCarousel.visibleItems.map((category) => (
-              <CategoryCard key={category.id} category={category} />
-            ))}
-          </div>
+            <NetflixRow
+              title={t.home.mustWatchTitle}
+              exploreTo="/movies-and-shows"
+              exploreLabel={t.home.exploreAll}
+            >
+              {mustWatchCombined.map((item) => (
+                <MediaCard
+                  key={`${item.mediaType}-${item.id}`}
+                  item={item}
+                  onPlay={handlePlayCard}
+                />
+              ))}
+            </NetflixRow>
+          </>
+        )}
 
-          <MobileCarouselBar
-            activeIndicator={categoriesCarousel.activeIndicator}
-            onPrev={categoriesCarousel.prev}
-            onNext={categoriesCarousel.next}
-          />
-        </div>
-      </section>
+        <NetflixRow
+          id="categories"
+          title={t.home.categoriesTitle}
+          subtitle={t.home.categoriesSubtitle}
+          exploreTo="/movies-and-shows#movies-genres"
+          exploreLabel={t.home.exploreAll}
+        >
+          {(homeData.data?.categories ?? []).map((category) => (
+            <CategoryCard key={category.id} category={category} />
+          ))}
+        </NetflixRow>
+      </div>
 
       {/* Devices Section */}
       <DevicesSection devices={devicesData.data ?? []} />
@@ -160,6 +215,13 @@ export function HomePage() {
       <div className="mt-[80px] md:mt-[120px] xl:mt-[150px]">
         <PricingSection plans={plansData.data ?? []} headingSize="home" />
       </div>
+
+      <VideoPlayerModal
+        open={Boolean(playerTarget)}
+        title={playerTarget?.title ?? ''}
+        videoUrl={playerTarget?.videoUrl}
+        onClose={() => setPlayerTarget(null)}
+      />
     </div>
   );
 }
